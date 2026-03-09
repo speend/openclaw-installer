@@ -1,0 +1,47 @@
+{
+  "telegram": {
+    "bot_token": "YOUR_TELEGRAM_BOT_TOKEN",
+    "chat_id": "YOUR_TELEGRAM_CHAT_ID"
+  },
+  "kols": [
+    {"handle": "elonmusk", "name": "Elon Musk", "domain": "Crypto/Doge"},
+    {"handle": "realDonaldTrump", "name": "Donald Trump", "domain": "政策/监管"},
+    {"handle": "VitalikButerin", "name": "Vitalik Buterin", "domain": "Ethereum"},
+    {"handle": "aeyakovenko", "name": "Anatoly Yakovenko", "domain": "Solana 创始人"},
+    {"handle": "rajgokal", "name": "Raj Gokal", "domain": "Solana 联创"},
+    {"handle": "0xMert_", "name": "Mert Mumtaz", "domain": "Solana/Helius"},
+    {"handle": "blknoiz06", "name": "Ansem", "domain": "Solana/Memecoin"},
+    {"handle": "jessepollak", "name": "Jesse Pollak", "domain": "Base 创始人"},
+    {"handle": "brian_armstrong", "name": "Brian Armstrong", "domain": "Coinbase/Base"},
+    {"handle": "cz_binance", "name": "CZ (赵长鹏)", "domain": "Binance"},
+    {"handle": "justinsuntron", "name": "孙宇晨", "domain": "Tron"},
+    {"handle": "saylor", "name": "Michael Saylor", "domain": "Bitcoin"},
+    {"handle": "CryptoHayes", "name": "Arthur Hayes", "domain": "BitMEX/宏观"},
+    {"handle": "RaoulGMI", "name": "Raoul Pal", "domain": "宏观/Crypto"},
+    {"handle": "balajis", "name": "Balaji Srinivasan", "domain": "Web3/预测"},
+    {"handle": "HsakaTrades", "name": "Hsaka", "domain": "交易分析"},
+    {"handle": "cobie", "name": "Cobie", "domain": "Crypto 分析"},
+    {"handle": "zachxbt", "name": "ZachXBT", "domain": "链上侦探"},
+    {"handle": "hasufl", "name": "Hasu", "domain": "Crypto 研究"},
+    {"handle": "Rewkang", "name": "Andrew Kang", "domain": "Crypto VC"},
+    {"handle": "100trillionUSD", "name": "PlanB", "domain": "Bitcoin S2F"}
+  ],
+  "extra_keywords": [],
+  "rsshub_instances": [
+    "https://rsshub.app",
+    "https://rsshub.rssforever.com",
+    "https://rsshub.moeyy.cn"
+  ],
+  "nitter_instances": [
+    "https://nitter.net",
+    "https://nitter.privacydev.net",
+    "https://nitter.poast.org"
+  ],
+  "schedule": {
+    "interval_minutes": 15
+  },
+  "output": {
+    "language": "zh",
+    "max_tweets_per_push": 20
+  }
+}
