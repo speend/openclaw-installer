@@ -1,0 +1,25 @@
+{
+  "telegram": {
+    "bot_token": "YOUR_TELEGRAM_BOT_TOKEN",
+    "chat_id": "YOUR_TELEGRAM_CHAT_ID"
+  },
+  "sources": {
+    "weibo": true,
+    "zhihu": true,
+    "36kr": true,
+    "thepaper": true,
+    "toutiao": true,
+    "hackernews": true,
+    "reuters": true,
+    "bbc": true,
+    "techcrunch": true
+  },
+  "schedule": {
+    "interval_minutes": 30
+  },
+  "output": {
+    "top_n": 10,
+    "language": "zh",
+    "include_summary": true
+  }
+}

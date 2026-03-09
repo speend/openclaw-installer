@@ -1,0 +1,274 @@
+================================================================
+        OpenClaw (龙虾AI) 安装说明书
+        Windows 电脑版 | 2026年3月
+================================================================
+
+目录
+----
+  1. 什么是龙虾AI?
+  2. 系统要求
+  3. 文件清单
+  4. 安装步骤 (一键脚本)
+  5. 安装步骤 (手动安装)
+  6. 首次配置
+  7. 免费API获取方法
+  8. 日常使用
+  9. 常见问题
+ 10. 卸载方法
+
+
+================================================================
+1. 什么是龙虾AI?
+================================================================
+
+OpenClaw (中文昵称"龙虾AI", 曾用名 Clawdbot) 是一个开源的
+AI 智能体平台。它可以:
+
+  - 连接多种大语言模型 (Claude / GPT / 通义千问等)
+  - 本地部署, 数据不外泄
+  - 通过"技能 (Skill)"扩展功能
+  - 对接飞书/Telegram/Slack 等通讯工具实现自动化办公
+  - 充当你的 "AI 数字员工"
+
+
+================================================================
+2. 系统要求
+================================================================
+
+  项目          最低要求            推荐配置
+  ----          --------            --------
+  操作系统      Windows 10 64位     Windows 11 64位
+  内存 (RAM)    4 GB                8 GB 以上
+  硬盘空间      2 GB                10 GB (SSD)
+  Node.js       v22 LTS             v22 最新版
+  网络          需要联网下载         稳定网络连接
+  浏览器        任意现代浏览器       Chrome / Edge
+
+
+================================================================
+3. 文件清单
+================================================================
+
+本安装包包含以下文件:
+
+  install_openclaw.ps1  ... 一键安装脚本 (PowerShell)
+  安装说明书.txt         ... 本文件
+
+
+================================================================
+4. 安装步骤 (一键脚本) -- 推荐
+================================================================
+
+步骤一: 打开 PowerShell (管理员模式)
+  - 按 Win 键, 搜索 "PowerShell"
+  - 右键点击 "Windows PowerShell"
+  - 选择 "以管理员身份运行"
+
+步骤二: 进入脚本所在目录
+  在 PowerShell 中输入:
+  cd "$env:USERPROFILE\Desktop\安装龙虾AI"
+
+步骤三: 允许执行脚本 (如果之前未设置过)
+  Set-ExecutionPolicy -Scope CurrentUser RemoteSigned -Force
+
+步骤四: 运行安装脚本
+  .\install_openclaw.ps1
+
+步骤五: 等待安装完成
+  脚本会自动完成以下操作:
+    [1] 设置 PowerShell 执行策略
+    [2] 安装 Git (如果未安装)
+    [3] 安装 Node.js v22 LTS (如果未安装)
+    [4] 配置 npm 国内镜像加速
+    [5] 下载并安装 OpenClaw
+    [6] 配置 Windows Defender 排除
+    [7] 验证安装结果
+
+  全程大约需要 5~15 分钟, 取决于网速。
+
+
+================================================================
+5. 安装步骤 (手动安装) -- 备用方案
+================================================================
+
+如果一键脚本出现问题, 可以手动执行以下步骤:
+
+5.1 安装 Git
+  下载地址: https://git-scm.com/download/win
+  下载后双击运行, 全部默认选项即可。
+
+5.2 安装 Node.js v22
+  方法A - 使用 winget:
+    打开 PowerShell (管理员), 输入:
+    winget install OpenJS.NodeJS.LTS
+
+  方法B - 官网下载:
+    访问 https://nodejs.org
+    下载 v22 LTS 版本的 Windows 安装包
+    双击运行, 全部默认选项。
+
+5.3 设置 npm 镜像 (国内用户推荐)
+  npm config set registry https://registry.npmmirror.com
+
+5.4 安装 OpenClaw
+  方法A - 官方安装脚本:
+    iwr -useb https://openclaw.ai/install.ps1 | iex
+
+  方法B - 国内源:
+    iwr -useb https://clawd.org.cn/install.ps1 | iex
+
+  方法C - npm 安装:
+    npm install -g openclaw@latest
+
+5.5 验证安装
+  关闭并重新打开 PowerShell, 输入:
+    openclaw --version
+  如果显示版本号, 说明安装成功。
+
+
+================================================================
+6. 首次配置
+================================================================
+
+6.1 启动引导向导
+  打开 PowerShell, 输入:
+    openclaw onboard --flow quickstart
+
+  按提示操作:
+    -> 同意用户协议
+    -> 选择 QuickStart 快速模式
+    -> 选择 AI 模型 (见第7节获取免费API)
+    -> 输入 API Key
+    -> 完成授权
+
+6.2 生成访问令牌
+    openclaw token generate
+
+6.3 打开控制面板
+  浏览器访问:
+    http://127.0.0.1:18789
+
+  如果需要令牌, 查看:
+    type %USERPROFILE%\.openclaw\openclaw.json
+
+6.4 安装推荐技能
+  在龙虾对话框中输入:
+    "请帮我安装以下技能: Capability Evolver, Agent Browser, Summarize"
+
+
+================================================================
+7. 免费API获取方法
+================================================================
+
+以下平台提供免费额度, 可以配合龙虾AI使用:
+
+7.1 阿里云百炼 (推荐国内用户)
+  - 访问: https://bailian.console.aliyun.com
+  - 新用户可获得 90 天免费额度
+  - 支持通义千问系列模型
+  - 在百炼控制台 -> API Key 管理 中创建 Key
+
+7.2 Anthropic Claude
+  - 访问: https://console.anthropic.com
+  - 注册后获取 API Key
+  - 按用量计费
+
+7.3 OpenAI
+  - 访问: https://platform.openai.com
+  - 注册后获取 API Key
+  - 新用户有免费额度
+
+配置 API 的方法:
+  在 openclaw onboard 引导中选择对应模型,
+  粘贴你的 API Key 即可。
+
+
+================================================================
+8. 日常使用
+================================================================
+
+8.1 启动龙虾AI
+  PowerShell 中输入:
+    openclaw start
+  然后浏览器访问 http://127.0.0.1:18789
+
+8.2 停止服务
+    openclaw stop
+
+8.3 更新到最新版本
+    openclaw update
+  或:
+    npm update -g openclaw
+
+8.4 查看日志
+    openclaw logs
+
+8.5 对接飞书
+  在龙虾对话中输入:
+    "请帮我配置飞书集成"
+  按提示操作即可。
+
+
+================================================================
+9. 常见问题
+================================================================
+
+Q: 运行脚本提示 "无法加载文件...因为在此系统上禁止运行脚本"
+A: 以管理员身份打开 PowerShell, 执行:
+   Set-ExecutionPolicy -Scope CurrentUser RemoteSigned -Force
+   然后重新运行脚本。
+
+Q: 安装过程中报错 "winget 不是内部或外部命令"
+A: 你的 Windows 版本可能过旧。请:
+   1. 打开 Microsoft Store
+   2. 搜索 "应用安装程序" 并安装/更新
+   3. 重新打开 PowerShell 再试
+
+Q: node --version 显示不是 v22 开头
+A: 执行以下命令:
+   winget install OpenJS.NodeJS.LTS
+   关闭并重新打开 PowerShell, 再次检查版本。
+
+Q: 安装后输入 openclaw 提示 "不是内部或外部命令"
+A: 关闭所有 PowerShell/CMD 窗口, 重新打开再试。
+   如果仍然不行, 尝试:
+   npm install -g openclaw@latest
+
+Q: Windows Defender 报毒/拦截
+A: 这是误报。打开 Windows 安全中心:
+   -> 病毒和威胁防护 -> 管理设置 -> 排除项
+   -> 添加排除项 -> 文件夹
+   -> 选择 C:\Users\你的用户名\.openclaw
+
+Q: 网络连接超时
+A: 国内用户请确保已设置 npm 镜像:
+   npm config set registry https://registry.npmmirror.com
+   如果使用代理, 设置:
+   npm config set proxy http://你的代理地址:端口
+
+
+================================================================
+10. 卸载方法
+================================================================
+
+如需卸载 OpenClaw:
+
+  1. 停止服务:
+     openclaw stop
+
+  2. 卸载程序:
+     npm uninstall -g openclaw
+
+  3. 删除配置文件 (可选):
+     Remove-Item -Recurse -Force "$env:USERPROFILE\.openclaw"
+
+  4. Git 和 Node.js 可保留, 如需卸载:
+     winget uninstall Git.Git
+     winget uninstall OpenJS.NodeJS.LTS
+
+
+================================================================
+  如有问题请参考官方文档:
+  https://openclaw.ai/docs
+  https://github.com/anthropics/openclaw
+================================================================

@@ -1,0 +1,339 @@
+================================================================
+        OpenClaw (龙虾AI) 安装说明书
+        macOS 版 | 2026年3月
+================================================================
+
+目录
+----
+  1. 什么是龙虾AI?
+  2. 系统要求
+  3. 文件清单
+  4. 安装步骤 (一键脚本)
+  5. 安装步骤 (手动安装)
+  6. 首次配置
+  7. 免费API获取方法
+  8. 日常使用
+  9. 常见问题
+ 10. 卸载方法
+
+
+================================================================
+1. 什么是龙虾AI?
+================================================================
+
+OpenClaw (中文昵称"龙虾AI", 曾用名 Clawdbot) 是一个开源的
+AI 智能体平台。它可以:
+
+  - 连接多种大语言模型 (Claude / GPT / 通义千问等)
+  - 本地部署, 数据不外泄
+  - 通过"技能 (Skill)"扩展功能
+  - 对接飞书/Telegram/Slack 等通讯工具实现自动化办公
+  - 充当你的 "AI 数字员工"
+
+
+================================================================
+2. 系统要求
+================================================================
+
+  项目          最低要求              推荐配置
+  ----          --------              --------
+  操作系统      macOS 10.15 Catalina  macOS 14 Sonoma 及以上
+  芯片          Intel / Apple Silicon 均支持
+  内存 (RAM)    4 GB                  8 GB 以上
+  硬盘空间      2 GB                  10 GB (SSD)
+  Node.js       v22 LTS               v22 最新版
+  网络          需要联网下载           稳定网络连接
+  浏览器        任意现代浏览器         Safari / Chrome
+
+  !! 老款 Intel Mac 用户特别注意 !!
+  -----------------------------------
+  - macOS 最低版本: 10.15 Catalina (2019年发布)
+    如果你的系统低于此版本, 需要先升级 macOS。
+    点击左上角苹果图标 -> 关于本机 -> 查看版本号。
+
+  - 如果你的 Mac 太旧无法升级到 10.15, 则无法使用
+    最新版 Homebrew 和 Node.js 22。可以考虑:
+    方案A: 使用 OpenClaw 桌面版 (如果官方提供旧版兼容包)
+    方案B: 使用 Node.js 18 LTS + 旧版 OpenClaw
+           brew install node@18
+           npm install -g openclaw@legacy
+
+  - 如何查看你的 Mac 型号和芯片:
+    点击左上角苹果图标 -> 关于本机
+    如果显示 "处理器: Intel Core i5/i7" 则为 Intel 芯片
+    如果显示 "芯片: Apple M1/M2/M3/M4" 则为 Apple Silicon
+
+
+================================================================
+3. 文件清单
+================================================================
+
+本安装包包含以下文件:
+
+  install_openclaw_mac.sh  ... 一键安装脚本 (Shell)
+  Mac安装说明书.txt         ... 本文件
+
+
+================================================================
+4. 安装步骤 (一键脚本) -- 推荐
+================================================================
+
+步骤一: 打开终端
+  方法A: 按 Command + 空格, 输入 "终端" 或 "Terminal", 回车
+  方法B: 打开 "访达" -> 应用程序 -> 实用工具 -> 终端
+
+步骤二: 进入脚本所在目录
+  假设你把 mac版 文件夹放到了桌面, 输入:
+  cd ~/Desktop/mac版
+
+  如果在 U 盘或其他位置, 可以直接把文件夹拖入终端窗口。
+
+步骤三: 赋予脚本执行权限
+  chmod +x install_openclaw_mac.sh
+
+步骤四: 运行安装脚本
+  bash install_openclaw_mac.sh
+
+步骤五: 等待安装完成
+  脚本会自动完成以下操作:
+    [1] 检查系统环境和芯片架构
+    [2] 安装 Homebrew (Mac 包管理器, 如已有则跳过)
+    [3] 安装 Git (如已有则跳过)
+    [4] 安装 Node.js v22 LTS (如已有则跳过)
+    [5] 配置 npm 国内镜像加速
+    [6] 下载并安装 OpenClaw
+    [7] 验证安装结果
+
+  全程大约需要 5~20 分钟, 取决于网速。
+  安装 Homebrew 时可能需要输入开机密码。
+
+注意: 安装过程中如果提示 "Install Command Line Tools",
+      请点击 "安装" 并等待完成, 这是 Xcode 开发者工具。
+
+
+================================================================
+5. 安装步骤 (手动安装) -- 备用方案
+================================================================
+
+如果一键脚本出现问题, 可以手动执行以下步骤:
+
+5.1 安装 Homebrew
+  打开终端, 粘贴以下命令:
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+  Apple Silicon 芯片 (M1/M2/M3/M4) 还需执行:
+  echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
+  source ~/.zprofile
+
+5.2 安装 Git
+  brew install git
+
+5.3 安装 Node.js v22
+  brew install node@22
+  brew link node@22 --force
+
+  验证: node --version  (应显示 v22.x.x)
+
+5.4 设置 npm 镜像 (国内用户推荐)
+  npm config set registry https://registry.npmmirror.com
+
+5.5 安装 OpenClaw
+  方法A - 官方安装脚本:
+    curl -fsSL https://openclaw.ai/install.sh | bash
+
+  方法B - 国内源:
+    curl -fsSL https://clawd.org.cn/install.sh | bash
+
+  方法C - npm 安装:
+    npm install -g openclaw@latest
+
+5.6 验证安装
+  关闭并重新打开终端, 输入:
+    openclaw --version
+  如果显示版本号, 说明安装成功。
+
+
+================================================================
+6. 首次配置
+================================================================
+
+6.1 启动引导向导
+  打开终端, 输入:
+    openclaw onboard --flow quickstart
+
+  按提示操作:
+    -> 同意用户协议
+    -> 选择 QuickStart 快速模式
+    -> 选择 AI 模型 (见第7节获取免费API)
+    -> 输入 API Key
+    -> 完成授权
+
+6.2 生成访问令牌
+    openclaw token generate
+
+6.3 打开控制面板
+  浏览器访问:
+    http://127.0.0.1:18789
+
+  如果需要令牌, 查看:
+    cat ~/.openclaw/openclaw.json | grep token
+
+6.4 手动配置模型 (可选)
+  如果向导没有你想用的模型, 可以手动编辑配置:
+    nano ~/.openclaw/openclaw.json
+
+  在 models 部分添加:
+    {
+      "provider": "siliconflow",
+      "baseUrl": "https://api.siliconflow.cn/v1",
+      "apiKey": "你的API Key",
+      "modelId": "你选择的模型ID"
+    }
+
+  保存后执行:
+    openclaw models list
+  确认模型出现在列表中。
+
+6.5 安装推荐技能
+  在龙虾对话框中输入:
+    "请帮我安装以下技能: Capability Evolver, Agent Browser, Summarize"
+
+
+================================================================
+7. 免费API获取方法
+================================================================
+
+以下平台提供免费额度, 可以配合龙虾AI使用:
+
+7.1 阿里云百炼 (推荐国内用户)
+  - 访问: https://bailian.console.aliyun.com
+  - 新用户可获得 90 天免费额度
+  - 支持通义千问系列模型
+  - 在百炼控制台 -> API Key 管理 中创建 Key
+
+7.2 SiliconFlow (硅基流动)
+  - 访问: https://siliconflow.cn
+  - 提供多种开源模型的免费调用额度
+  - 注册后在控制台获取 API Key
+
+7.3 Anthropic Claude
+  - 访问: https://console.anthropic.com
+  - 注册后获取 API Key
+  - 按用量计费
+
+7.4 OpenAI
+  - 访问: https://platform.openai.com
+  - 注册后获取 API Key
+  - 新用户有免费额度
+
+配置 API 的方法:
+  在 openclaw onboard 引导中选择对应模型,
+  粘贴你的 API Key 即可。
+
+
+================================================================
+8. 日常使用
+================================================================
+
+8.1 启动龙虾AI
+  打开终端输入:
+    openclaw start
+  然后浏览器访问 http://127.0.0.1:18789
+
+8.2 停止服务
+    openclaw stop
+
+8.3 更新到最新版本
+    openclaw update
+  或:
+    npm update -g openclaw
+
+8.4 查看日志
+    openclaw logs
+
+8.5 设置开机自启 (可选)
+  创建 LaunchAgent:
+    mkdir -p ~/Library/LaunchAgents
+    openclaw service install
+  取消自启:
+    openclaw service uninstall
+
+8.6 对接飞书
+  在龙虾对话中输入:
+    "请帮我配置飞书集成"
+  按提示操作即可。
+
+
+================================================================
+9. 常见问题
+================================================================
+
+Q: 提示 "command not found: brew"
+A: Homebrew 未安装或 PATH 未配置。执行:
+   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+   M 系列芯片还需:
+   echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
+   source ~/.zprofile
+
+Q: 提示 "command not found: openclaw"
+A: 关闭终端重新打开再试。如果仍不行:
+   npm install -g openclaw@latest
+   或者手动添加路径:
+   export PATH="$(npm config get prefix)/bin:$PATH"
+
+Q: node --version 不是 v22
+A: 执行:
+   brew install node@22
+   brew link node@22 --force --overwrite
+   关闭终端重新打开检查。
+
+Q: 安装 Homebrew 时提示安装 Xcode Command Line Tools
+A: 点击 "安装", 等待下载完成 (可能需要几分钟),
+   然后重新运行安装脚本即可。
+
+Q: Apple Silicon 芯片 (M1/M2/M3/M4) 兼容性?
+A: 完全兼容。脚本会自动检测芯片架构并选择正确的安装路径。
+   Homebrew 在 Apple Silicon 上安装在 /opt/homebrew,
+   在 Intel 上安装在 /usr/local。
+
+Q: 提示 "permission denied"
+A: 在命令前加 sudo, 例如:
+   sudo npm install -g openclaw@latest
+   然后输入开机密码。
+
+Q: 网络连接超时
+A: 国内用户请确保已设置 npm 镜像:
+   npm config set registry https://registry.npmmirror.com
+   Homebrew 也可设置镜像:
+   export HOMEBREW_BREW_GIT_REMOTE="https://mirrors.tuna.tsinghua.edu.cn/git/homebrew/brew.git"
+
+
+================================================================
+10. 卸载方法
+================================================================
+
+如需卸载 OpenClaw:
+
+  1. 停止服务:
+     openclaw stop
+
+  2. 取消开机自启 (如果设置过):
+     openclaw service uninstall
+
+  3. 卸载程序:
+     npm uninstall -g openclaw
+
+  4. 删除配置文件 (可选):
+     rm -rf ~/.openclaw
+
+  5. Homebrew / Git / Node.js 可保留, 如需卸载:
+     brew uninstall node@22
+     brew uninstall git
+     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/uninstall.sh)"
+
+
+================================================================
+  如有问题请参考官方文档:
+  https://openclaw.ai/docs
+  https://github.com/anthropics/openclaw
+================================================================
