@@ -1,0 +1,31 @@
+{
+  "user": {
+    "nickname": "龙虾",
+    "pronoun": "他"
+  },
+  "dan_koe_framework": {
+    "quadrants": ["Mind", "Body", "Spirit", "Vocation"],
+    "levels": ["1.0 从众者", "2.0 独立者", "3.0 整合者"],
+    "anti_vision_frequency": "weekly",
+    "weekly_review_day": "sunday"
+  },
+  "schedule": {
+    "daily_review_time": "22:00",
+    "weekly_review_time": "21:00",
+    "timezone": "Asia/Shanghai"
+  },
+  "interaction": {
+    "language": "zh",
+    "tone": "友好平等",
+    "max_questions_per_step": 3,
+    "always_use_third_person": true,
+    "allow_user_override": true
+  },
+  "memory": {
+    "track_quadrant_scores": true,
+    "track_level_transitions": true,
+    "track_micro_actions": true,
+    "track_unconscious_goals": true,
+    "weekly_summary": true
+  }
+}
